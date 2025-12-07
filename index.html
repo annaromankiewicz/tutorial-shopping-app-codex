@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <h1>🛒 Shopping List</h1>
+      <button class="btn primary" id="open-form-btn">+ Add Item</button>
+    </header>
+
+    <div class="controls" aria-label="Sorting options">
+      <span style="font-size:13px;color:var(--muted);">Sort by:</span>
+      <button class="pill active" data-sort="newest">Newest</button>
+      <button class="pill" data-sort="oldest">Oldest</button>
+      <button class="pill" data-sort="category">Category</button>
+    </div>
+    <div class="stats">
+      <span><span class="indicator open"></span><strong id="open-count">0</strong> open</span>
+      <span><span class="indicator done"></span><strong id="done-count">0</strong> completed</span>
+    </div>
+
+    <div class="card" id="form-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <h2 id="form-title">Add New Item</h2>
+        <button class="icon-btn" id="close-form-btn" aria-label="Close form" title="Close form">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="item-form">
+        <div>
+          <label for="name">Item Name *</label>
+          <input type="text" id="name" name="name" placeholder="e.g., Milk" required />
+        </div>
+        <div class="grid two">
+          <div>
+            <label for="amount">Quantity</label>
+            <input type="text" id="amount" name="amount" placeholder="e.g., 2" />
+          </div>
+          <div>
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category" placeholder="e.g., Dairy" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit" id="submit-btn">+ Add Item</button>
+          <button class="btn secondary" type="button" id="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="list" id="list"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
