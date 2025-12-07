@@ -3,7 +3,7 @@
   const form = document.getElementById('item-form');
   const nameInput = document.getElementById('name');
   const amountInput = document.getElementById('amount');
-  const categoryInput = document.getElementById('category');
+  const shopInput = document.getElementById('shop');
   const listEl = document.getElementById('list');
   const openCountEl = document.getElementById('open-count');
   const doneCountEl = document.getElementById('done-count');
@@ -22,10 +22,13 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        return {
-          items: parsed.items || [],
-          sortBy: parsed.sortBy || 'newest',
-        };
+        const items = (parsed.items || []).map(item => ({
+          ...item,
+          // Backward compatibility: migrate old "category" field to "shop".
+          shop: item.shop != null ? item.shop : (item.category || ''),
+        }));
+        const sortBy = parsed.sortBy === 'category' ? 'shop' : (parsed.sortBy || 'newest');
+        return { items, sortBy };
       }
     } catch (err) {
       console.error('Failed to read saved state', err);
@@ -50,14 +53,14 @@
       copy.sort((a, b) => b.createdAt - a.createdAt);
     } else if (state.sortBy === 'oldest') {
       copy.sort((a, b) => a.createdAt - b.createdAt);
-    } else if (state.sortBy === 'category') {
+    } else if (state.sortBy === 'shop') {
       copy.sort((a, b) => {
-        const catA = (a.category || '').toLowerCase();
-        const catB = (b.category || '').toLowerCase();
-        if (catA === catB) {
+        const shopA = (a.shop || '').toLowerCase();
+        const shopB = (b.shop || '').toLowerCase();
+        if (shopA === shopB) {
           return a.name.localeCompare(b.name);
         }
-        return catA.localeCompare(catB);
+        return shopA.localeCompare(shopB);
       });
     }
     return copy;
@@ -103,11 +106,11 @@
 
       const meta = document.createElement('div');
       meta.className = 'meta';
-      if (item.category) {
-        const category = document.createElement('span');
-        category.className = 'tag';
-        category.textContent = item.category;
-        meta.appendChild(category);
+      if (item.shop) {
+        const shop = document.createElement('span');
+        shop.className = 'tag';
+        shop.textContent = item.shop;
+        meta.appendChild(shop);
       }
       if (item.amount) {
         const qty = document.createElement('span');
@@ -166,13 +169,13 @@
     event.preventDefault();
     const name = nameInput.value.trim();
     const amount = amountInput.value.trim();
-    const category = categoryInput.value.trim();
+    const shop = shopInput.value.trim();
     if (!name) return;
 
     if (editingId) {
       state.items = state.items.map(item =>
         item.id === editingId
-          ? { ...item, name, amount, category }
+          ? { ...item, name, amount, shop }
           : item
       );
     } else {
@@ -181,7 +184,7 @@
         id,
         name,
         amount,
-        category,
+        shop,
         completed: false,
         createdAt: Date.now(),
         completedAt: null,
@@ -200,7 +203,7 @@
     editingId = id;
     nameInput.value = item.name;
     amountInput.value = item.amount || '';
-    categoryInput.value = item.category || '';
+    shopInput.value = item.shop || '';
     submitBtn.textContent = 'Update Item';
     formTitle.textContent = 'Edit Item';
     nameInput.focus();

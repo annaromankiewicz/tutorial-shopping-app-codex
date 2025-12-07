@@ -17,7 +17,7 @@
       <span style="font-size:13px;color:var(--muted);">Sort by:</span>
       <button class="pill active" data-sort="newest">Newest</button>
       <button class="pill" data-sort="oldest">Oldest</button>
-      <button class="pill" data-sort="category">Category</button>
+      <button class="pill" data-sort="shop">Shop</button>
     </div>
     <div class="stats">
       <span><span class="indicator open"></span><strong id="open-count">0</strong> open</span>
@@ -45,8 +45,15 @@
             <input type="text" id="amount" name="amount" placeholder="e.g., 2" />
           </div>
           <div>
-            <label for="category">Category</label>
-            <input type="text" id="category" name="category" placeholder="e.g., Dairy" />
+            <label for="shop">Shop</label>
+            <select id="shop" name="shop">
+              <option value="">Select shop</option>
+              <option value="Spar">Spar</option>
+              <option value="Billa">Billa</option>
+              <option value="Hofer">Hofer</option>
+              <option value="Bipa">Bipa</option>
+              <option value="DM">DM</option>
+            </select>
           </div>
         </div>
         <div class="actions">
